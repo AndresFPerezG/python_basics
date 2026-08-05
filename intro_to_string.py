@@ -85,10 +85,83 @@ print(f'The sum of {num1} and {num2} is {num1 + num2}')
 # from the start index up to, but not including, the stop index.
 
 str1 = 'Hello World'
+
+print(len(str1)) #11
+
 print(str1[0:5]) #Hello
 print(str1[6:11]) #World
 print(str1[4:8]) #o Wo
+print(str1[0:11]) #Hello World
+print(str1[0:]) #it will print from the beginning up to the end of the string
+print(str1[:7]) #Hello W
+print(str1[:]) #Hello World
+
+#string[start:stop:step]
 print(str1[0:11:2]) #HloWrd from start to stop with a step of 2
+print(str1[::-1]) #dlroW olleH from start to stop with a step of -1 (reverse the string)
 
+""" 
+============================
+String Methods
+============================
+"""
 
+str2 = 'Hello World'
+str_w_spaces = '   Hello World   '
+my_list = ['cat', 'dog', 'bird', 1, 2, 3]
 
+#Upper and Lower case methods
+uppercase_my_str = str2.upper() #convert the string to uppercase
+lowercase_my_str = str2.lower() #convert the string to lowercase
+
+#strip method
+str_stripped = str_w_spaces.strip()
+
+#Replace method
+replaced_str = str2.replace('World', 'Universe') #replace the word 'World' with 'Universe'
+
+#Split method
+split_words = str2.split() #split the string into a list of words, if no argument is passed, it will split by whitespace
+
+#join method
+joined_str = ' '.join(split_words) #join the list of words into a string with a space in between
+joined2 = '-'.join(split_words) #join the list of words into a string with a hyphen in between
+#join the list of words into a string with a hyphen in between, 
+#but first we need to convert the list of integers to strings using the map() function
+joined_my_list = '-'.join(map(str, my_list)) 
+
+#startswith(prefix)
+start_w_hello = str2.startswith('Hello') #True
+
+#endswith(suffix)
+end_w_world = str2.endswith('rld')
+
+#find(substring)
+find_hello = str2.find('Hello') #0
+find_world = str2.find('World') #6
+
+#count(substring)
+count_hello = str2.count('Hello') #1
+count_l = str2.count('l') #3
+
+#Capitalize()
+lower_str = str2.lower()
+cap_str = lower_str.capitalize() #capitalize the first letter of the string
+
+print(uppercase_my_str, '=> .upper() method')
+print(lowercase_my_str, '=> .lower() method')
+print(str_w_spaces, ' Before .strip() method')
+print(str_stripped, '=> after .strip() method') #remove the spaces from the beginning and the end of the string
+print(replaced_str, '=> after .replace() method') #replace the word 'World' with 'Universe'
+print(split_words, '=> after .split() method') #split the string into a list of words
+print(joined_str, '=> after .join() method') #join the list of words into a string with a space in between
+print(joined2, '=> after .join() method') #join the list of words into a string with a hyphen in between
+print(joined_my_list, '=> after .join() method') #join the list of words into a string with a hyphen in between
+print(start_w_hello, '=> after .startswith() method') #True
+print(end_w_world, '=> after .endswith() method') #True
+print(find_hello, '=> after .find() method') #0
+print(find_world, '=> after .find() method') #6
+print(count_hello, '=> after .count() the [Hello] word') #1
+print(count_l, '=> after .count() the [L] letter') #3
+print(lower_str, '=> before Capitalize it') #hello world
+print(cap_str, '=> after .capitalize() method') #Hello world
